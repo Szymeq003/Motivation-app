@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Daily Motivation</string>
+    <string name="title">Your daily motivation</string>
+    <string name="button_text">Show motivation</string>
+
+    <string-array name="quotes">
+        <item>Believe in yourself and anything is possible.</item>
+        <item>Every day is a new opportunity.</item>
+        <item>Take small steps, but take them daily.</item>
+        <item>Don’t give up – success is closer than you think.</item>
+        <item>Your future starts today, not tomorrow.</item>
+        <item>The first step is the hardest – the rest will follow.</item>
+        <item>You don’t need to be the best, only better than yesterday.</item>
+        <item>Great things grow from small actions.</item>
+        <item>Every success begins with a decision to try.</item>
+        <item>Your thoughts shape your reality.</item>
+        <item>Dare to dream, then take action.</item>
+        <item>Don’t wait for the perfect moment – create it.</item>
+    </string-array>
+
+
+    <string name="toast_message">New motivation displayed!</string>
+</resources>

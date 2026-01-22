@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Daily Motivation</string>
+    <string name="title">Twoja dzisiejsza motywacja</string>
+    <string name="button_text">Pokaż motywację</string>
+
+    <string-array name="quotes">
+        <item>Uwierz w siebie, a wszystko będzie możliwe.</item>
+        <item>Każdy dzień to nowa szansa.</item>
+        <item>Rób małe kroki, ale codziennie.</item>
+        <item>Nie poddawaj się – sukces jest bliżej niż myślisz.</item>
+        <item>Twoja przyszłość zaczyna się dziś, nie jutro.</item>
+        <item>Najtrudniejszy pierwszy krok – reszta przyjdzie sama.</item>
+        <item>Nie musisz być najlepszy, wystarczy że będziesz lepszy niż wczoraj.</item>
+        <item>Wielkie rzeczy rodzą się z małych działań.</item>
+        <item>Każdy sukces zaczyna się od decyzji, by spróbować.</item>
+        <item>Twoje myśli tworzą Twoją rzeczywistość.</item>
+        <item>Odważ się marzyć, a potem działaj.</item>
+        <item>Nie czekaj na idealny moment – stwórz go.</item>
+    </string-array>
+
+
+    <string name="toast_message">Nowa motywacja została wyświetlona!</string>
+</resources>
