@@ -1,5 +1,6 @@
 package com.example.projekt.ui.screens
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -22,8 +23,11 @@ import com.example.projekt.ui.components.QuoteCard
 @Composable
 fun MotivationScreen(onShowToast: () -> Unit) {
 
+    // stan cytatu
     val quotes = stringArrayResource(id = R.array.quotes)
     var currentQuote by remember { mutableStateOf(quotes.random()) }
+
+    var clickCount by rememberSaveable { mutableStateOf(0) }
 
     val alphaAnim by animateFloatAsState(
         targetValue = 1f,
@@ -39,6 +43,7 @@ fun MotivationScreen(onShowToast: () -> Unit) {
         (sleep * 10 + stepCount / 100).toInt()
     }
 
+    // layout
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -58,19 +63,39 @@ fun MotivationScreen(onShowToast: () -> Unit) {
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        QuoteCard(
-            text = currentQuote,
-            alpha = alphaAnim
-        )
+        // karta z cytatem
+        QuoteCard(alpha = alphaAnim) {
+            Crossfade(
+                targetState = currentQuote,
+                animationSpec = tween(600)
+            ) { quote ->
+                Text(
+                    text = quote,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = Color.DarkGray
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(40.dp))
 
+        // przycisk zmiany cytatu
         MotivationButton(
             text = stringResource(id = R.string.button_text),
             onClick = {
                 currentQuote = quotes.random()
+                clickCount++
                 onShowToast()
             }
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // licznik kliknięć
+        Text(
+            text = "Kliknięcia: $clickCount",
+            style = MaterialTheme.typography.titleMedium,
+            color = Color.White
         )
 
         Spacer(modifier = Modifier.height(48.dp))
@@ -83,7 +108,7 @@ fun MotivationScreen(onShowToast: () -> Unit) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Kalkulator
+        // kalkulator
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -111,6 +136,7 @@ fun MotivationScreen(onShowToast: () -> Unit) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // wynik kalkulatora
             ElevatedCard(
                 modifier = Modifier.fillMaxWidth(),
                 elevation = CardDefaults.cardElevation(8.dp)

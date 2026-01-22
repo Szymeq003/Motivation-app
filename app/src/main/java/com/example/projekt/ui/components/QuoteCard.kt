@@ -5,12 +5,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun QuoteCard(text: String, alpha: Float) {
+fun QuoteCard(alpha: Float, content: @Composable () -> Unit) {
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
@@ -23,11 +22,7 @@ fun QuoteCard(text: String, alpha: Float) {
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center
         ) {
-            Text(
-                text = text,
-                style = MaterialTheme.typography.bodyLarge,
-                color = Color.DarkGray
-            )
+            content()
         }
     }
 }
