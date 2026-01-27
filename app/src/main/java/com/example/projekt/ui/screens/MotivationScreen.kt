@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -15,6 +16,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.projekt.R
 import com.example.projekt.ui.components.MotivationButton
@@ -118,21 +120,33 @@ fun MotivationScreen(onShowToast: () -> Unit) {
 
             OutlinedTextField(
                 value = sleepHours,
-                onValueChange = { sleepHours = it },
+                onValueChange = { newValue ->
+                    if (newValue.isEmpty() || newValue.toIntOrNull()?.let { it >= 0 } == true) {
+                        sleepHours = newValue
+                    }
+                },
                 label = { Text("Ile godzin spałeś?") },
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
+
 
             Spacer(modifier = Modifier.height(8.dp))
 
             OutlinedTextField(
                 value = steps,
-                onValueChange = { steps = it },
+                onValueChange = { newValue ->
+                    if (newValue.isEmpty() || newValue.toIntOrNull()?.let { it >= 0 } == true) {
+                        steps = newValue
+                    }
+                },
                 label = { Text("Ile kroków zrobiłeś?") },
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
+
 
             Spacer(modifier = Modifier.height(16.dp))
 
